@@ -6,6 +6,7 @@ All work is done in legal, safe lab environments.
 ## Contents
 | Folder | What's inside |
 |---|---|
+| notes/ | Theory notes on networking, SOC concepts and security tools |
 | labs/ | Write-ups from TryHackMe, CyberDefenders and similar platforms |
 | investigations/ | Packet and log investigations (e.g. phishing, brute force) |
 | detections/ | Detection queries with explanations |
