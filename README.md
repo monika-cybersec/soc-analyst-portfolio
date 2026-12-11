@@ -12,6 +12,7 @@ All work is done in legal, safe lab environments.
 | detections/ | Detection queries with explanations |
 | cheatsheets/ | Ports, protocols, event IDs, MITRE notes |
 | playbooks/ | L1 triage steps for common alerts |
+| home-lab/ | Documentation of my personal security lab |
 
 ## Progress log
 | Date | What I added |
