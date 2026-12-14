@@ -31,8 +31,21 @@ Devices need to identify each other to communicate. They do this with two identi
 - **MAC spoofing:** a device can pretend to have another device's MAC address. If a network trusts devices only by MAC address (for example, a firewall rule allowing the administrator's MAC), an attacker who copies that address could bypass it.
 - Public Wi-Fi in cafés and hotels often uses MAC addresses to track which devices have paid for access.
 
+## Ping (ICMP)
+- Ping is a basic tool for checking whether a connection between two devices exists and how reliable it is.
+- It uses ICMP (Internet Control Message Protocol). Ping sends an ICMP **echo request** to the target, and the target replies with an **echo reply**.
+- Ping measures how long the round trip takes, which shows the speed (latency) of the connection.
+- It works against devices on a local network and against websites.
+- It is built into operating systems such as Windows and Linux.
+- Syntax: `ping <IP address or website name>`
+- The output shows how many packets were sent and received and the average response time in milliseconds. If packets are sent but not received, the connection may be broken or the device may be blocking ping.
+
 ## Why it matters for a SOC analyst
 - Logs usually show IP and MAC addresses, so I need to know which is private and which is public to understand where traffic came from.
 - Because many devices share one public IP, the public IP alone does not tell me which internal device sent the traffic. I need internal logs for that.
 - If an IP or MAC is suspicious, it may be spoofed, so one identifier alone should not be fully trusted.
+- ICMP traffic is common, but unusual ICMP patterns can matter. Attackers may use ping to discover which devices are alive on a network, so a device sending pings to many addresses in a short time is worth investigating.
+
+## How it appears in alerts or logs:
+- Firewall and network logs record ICMP traffic, so I can see which device sent pings and to where.
 
