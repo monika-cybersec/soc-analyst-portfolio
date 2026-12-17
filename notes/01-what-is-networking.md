@@ -69,7 +69,7 @@ A device also has a hostname (its name), which is separate from both.
 - Duplicate or unexpected MAC addresses on a network can point to spoofing.
 
 ## Related labs
-
+- labs/lab1-tryhackme-what-is-networking.md
 
 ## Sources
 - TryHackMe: What Is Networking? https://tryhackme.com/room/whatisnetworking
