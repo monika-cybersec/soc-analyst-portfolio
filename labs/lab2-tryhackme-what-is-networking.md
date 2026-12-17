@@ -22,6 +22,11 @@ The lab simulated pinging a device with the IP address `8.8.8.8` to check whethe
 - Ping displays information such as packets transmitted, packets received, packet loss and round-trip time (RTT).
 - A successful ping indicates that the target responded to ICMP requests at the time of testing. However, it does not guarantee that all services on the target device are working.
 
+Screenshot: proof that Ping worked successfully:
+
+<img width="989" height="532" alt="LAB1-3" src="https://github.com/user-attachments/assets/a64ca247-c285-4f02-b592-3ece0c125b42" />
+
+
 ### 6. Why This Matters for a SOC Analyst
 - Ping is a quick troubleshooting method for checking network reachability.
 - SOC analysts can monitor ICMP traffic to identify unusual network activity.
