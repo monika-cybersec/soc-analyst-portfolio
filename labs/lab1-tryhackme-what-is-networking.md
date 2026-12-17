@@ -44,7 +44,10 @@ The lab simulates a hotel Wi-Fi network where users must pay for access. The rou
 - Segment networks so that trusting one device does not give wide access.
 
 ## Lessons learned
-- (Write 2 or 3 lines in your own words about what surprised you or what you will remember.)
+1. A MAC address is a hardware-level address used to identify a network interface at layer 2 within a local network.
+2. From the lab outcomes, it is clear that we should not rely solely on MAC addresses as proof of device identity because MAC addresses can be spoofed.
+3. Organizations should implement stronger authentication mechanisms and additional network security controls rather than depending only on MAC address filtering.
+4. This lab helped me understand how MAC address spoofing works and how attackers can impersonate legitimate network devices by configuring their devices to use another device's MAC address.
 
 ## Related notes
 - [What Is Networking?](../notes/01-what-is-networking.md)
