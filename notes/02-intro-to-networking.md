@@ -1,5 +1,5 @@
 # The OSI model
-## What it is:
+## What it is
 - The OSI model is a standard reference model that explains how data moves between devices, split into 7 layers.
 - Each layer has one job and works with the layers above and below it.
 
