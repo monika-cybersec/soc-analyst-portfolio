@@ -16,8 +16,25 @@
 **Memory tip:** Please Do Not Throw Sausage Pizza Away (Physical → Application).
 
 ## Why it matters for a SOC analyst
-1. Each OSI layer has a specific function, and alerts and logs usually show details from one layer. For example, if an alert shows a port, I know it relates to Layer 4. Knowing the layer tells me what to check next.
-2. Every layer can be attacked, and each layer has different attacks. For example, MAC spoofing is Layer 2, DDoS attacks can happen at Layers 3, 4 and 7, and web attacks like SQL injection are Layer 7.
-3. Firewalls and security tools work at different layers, so the logs they produce show different details. A firewall that works at the IP and port level will show addresses and ports, while one that works at the application level can show the application or website. Knowing this helps me understand what a log can and cannot tell me.
-4. For example, if an alert shows many connection attempts to different ports from one IP address, I know it is Layer 4, so I check the ports and the source IP first, because it may be a port scan.
+- Each OSI layer has a specific function, and alerts and logs usually show details from one layer. For example, if an alert shows a port, I know it relates to Layer 4. Knowing the layer tells me what to check next.
+- Every layer can be attacked, and each layer has different attacks. For example, MAC spoofing is Layer 2, DDoS attacks can happen at Layers 3, 4 and 7, and web attacks like SQL injection are Layer 7.
+- Firewalls and security tools work at different layers, so the logs they produce show different details. A firewall that works at the IP and port level will show addresses and ports, while one that works at the application level can show the application or website. Knowing this helps me understand what a log can and cannot tell me.
+- For example, if an alert shows many connection attempts to different ports from one IP address, I know it is Layer 4, so I check the ports and the source IP first, because it may be a port scan.
+
+## Encapsulation
+- As data moves down the OSI layers on the sending device, each layer adds its own information (a header) to the front of the data. This is called encapsulation.
+- At the receiving device the process runs in reverse, and each layer removes its header as the data moves up. This is called de-encapsulation.
+- The data link layer also adds a trailer at the end, which is used to check for errors.
+- Encapsulation helps delivery. It does not encrypt the data.
+
+| Layer | Data unit | What it adds |
+|---|---|---|
+| 7, 6, 5 | Data | The application data itself |
+| 4 Transport | Segment (TCP) or datagram (UDP) | Port numbers |
+| 3 Network | Packet | IP addresses |
+| 2 Data link | Frame | MAC addresses, plus a trailer for error checking |
+| 1 Physical | Bits | Converted into signals and sent |
+
+## Why it matters for a SOC analyst
+- In a packet capture such as Wireshark, I can see each layer's header (MAC addresses, IP addresses, ports), so I can tell where the traffic came from and where it was going.
 
