@@ -38,3 +38,26 @@
 ## Why it matters for a SOC analyst
 - In a packet capture such as Wireshark, I can see each layer's header (MAC addresses, IP addresses, ports), so I can tell where the traffic came from and where it was going.
 
+## The TCP/IP model
+- The TCP/IP model is the practical four-layer model used on the Internet. It is named after two of its main protocols.
+- **TCP (Transmission Control Protocol):** delivers data reliably between two devices. It checks that data arrives, in order, and resends anything that is lost.
+- **IP (Internet Protocol):** handles addressing and routing, meaning where each packet goes and how it gets there.
+- The OSI model is mainly used as a reference for understanding and troubleshooting, while TCP/IP describes how data is actually sent.
+
+| TCP/IP layer | OSI layers it covers | Examples |
+|---|---|---|
+| Application | 7, 6, 5 | HTTP, DNS, SMTP |
+| Transport | 4 | TCP, UDP |
+| Internet | 3 | IP, ICMP |
+| Network interface | 2, 1 | Ethernet, Wi-Fi, MAC addresses |
+
+### TCP and the three-way handshake
+- TCP is connection-oriented, which means a connection must be set up before any data is sent. The setup is the three-way handshake:
+  1. **SYN:** my computer sends a request to the server to start a connection.
+  2. **SYN-ACK:** the server replies, accepting the request. This one packet carries both the SYN and ACK flags.
+  3. **ACK:** my computer confirms, the connection is established, and data transfer begins.
+- UDP is connectionless. It sends data without a handshake, which is faster but gives no delivery guarantee.
+
+## Why it matters for a SOC analyst
+The handshake shows up in logs and packet captures. Many SYN packets with no final ACK can mean a SYN flood or a port scan, so I can recognise these patterns by knowing what a normal handshake looks like.
+
