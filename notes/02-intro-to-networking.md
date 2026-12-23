@@ -94,3 +94,27 @@ Traceroute shows the route traffic takes, so I can see where a connection slows 
 ## Why it matters for a SOC analyst
 WHOIS helps me check a domain that appears in an alert. A domain registered only a few days ago is more suspicious, because attackers often register new domains for phishing and malware. I can also see the registrar and the name servers, which can help link suspicious domains together. One result is not proof on its own, since new domains can also be legitimate.
 
+## DNS and Dig
+- DNS translates a domain name into an IP address, so I do not have to remember IP addresses.
+- **How a DNS lookup works:**
+  1. My computer checks locally first: its DNS cache and the hosts file (which maps domain names to IP addresses).
+  2. If it finds nothing, it asks the recursive DNS server (the resolver, often run by my ISP). This server keeps a cache of results for popular domains.
+  3. If the resolver does not have the answer, it asks a root server, which points it to the right Top-Level Domain (TLD) server, for example the one for .com.
+  4. The TLD server points to the authoritative DNS server for that domain.
+  5. The authoritative server holds the domain's DNS records and returns the answer, including the IP address.
+- **Dig** (Domain Information Groper) is a tool that lets me query DNS myself and see the answer. It does not perform the lookup process itself.
+- Syntax: `dig <domain>` or `dig <domain> <record type>`, for example `dig tryhackme.com MX`
+- Dig is built into Linux and Mac. Windows uses `nslookup` instead.
+
+| Record type | What it shows |
+|---|---|
+| A | The IPv4 address of the domain |
+| AAAA | The IPv6 address of the domain |
+| MX | The mail servers for the domain |
+| NS | The name servers for the domain |
+| TXT | Text information, often used for email security |
+| CNAME | An alias that points to another domain name |
+
+## Why it matters for a SOC analyst
+Attackers use DNS a lot, so I need to be able to check a domain from an alert. With dig I can see which IP a suspicious domain points to, and whether it shares an IP or name servers with other suspicious domains. I can also check that a domain's mail and TXT records look normal when investigating a phishing email.
+
