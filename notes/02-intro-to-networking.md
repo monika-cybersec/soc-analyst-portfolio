@@ -61,3 +61,14 @@
 ## Why it matters for a SOC analyst
 The handshake shows up in logs and packet captures. Many SYN packets with no final ACK can mean a SYN flood or a port scan, so I can recognise these patterns by knowing what a normal handshake looks like.
 
+## Ping
+- Ping checks whether my computer can reach another device or website, and how long the round trip takes.
+- Ping works using the ICMP (Internet Control Message Protocol). It sends an ICMP echo request to the target and waits for an ICMP echo reply. (See [What Is Networking?](01-what-is-networking.md) for the basics.)
+- Syntax: `ping <IP address or website name>`
+- If I ping a website name, the output also shows the IP address the name resolves to.
+- It does not show my own computer's IP address. For that, I use `ipconfig` on Windows or `ip a` on Linux.
+- A missing reply does not always mean the device is down, because some firewalls and servers block ICMP.
+
+## Why it matters for a SOC analyst
+Ping is a quick first check of whether a host is reachable. Unusual ICMP traffic, such as one device pinging many addresses, can be a sign of network scanning, and a blocked ping shows that a firewall rule may be in place.
+
