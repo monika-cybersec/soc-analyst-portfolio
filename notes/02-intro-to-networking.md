@@ -83,3 +83,14 @@ Ping is a quick first check of whether a host is reachable. Unusual ICMP traffic
 ## Why it matters for a SOC analyst
 Traceroute shows the route traffic takes, so I can see where a connection slows down or stops. It also helps me understand which networks a suspicious connection passes through.
 
+## WHOIS
+- WHOIS is a tool that looks up the registration details of a domain, such as who registered it and when.
+- IP addresses are hard to remember, so we use domain names instead, and DNS translates a domain name into an IP address.
+- Domains are leased from a company called a domain registrar for a set length of time, and can be renewed.
+- Syntax: `whois <domain>`
+- Typical details shown: the registrar, the creation date, the expiry date, the name servers, and sometimes the owner's details.
+- Many owners use privacy protection, so some details may be hidden or redacted.
+
+## Why it matters for a SOC analyst
+WHOIS helps me check a domain that appears in an alert. A domain registered only a few days ago is more suspicious, because attackers often register new domains for phishing and malware. I can also see the registrar and the name servers, which can help link suspicious domains together. One result is not proof on its own, since new domains can also be legitimate.
+
