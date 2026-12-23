@@ -72,3 +72,14 @@ The handshake shows up in logs and packet captures. Many SYN packets with no fin
 ## Why it matters for a SOC analyst
 Ping is a quick first check of whether a host is reachable. Unusual ICMP traffic, such as one device pinging many addresses, can be a sign of network scanning, and a blocked ping shows that a firewall rule may be in place.
 
+## Traceroute
+- Traceroute maps the path my request takes from my computer to a destination, showing each router (hop) along the way.
+- Syntax: `traceroute <destination>` on Linux and Mac, and `tracert <destination>` on Windows.
+- How it works: every packet has a TTL (Time To Live) value, and each router reduces it by 1. Traceroute sends packets with TTL 1, then 2, then 3 and so on. When the TTL reaches 0, that router drops the packet and replies with an ICMP "Time Exceeded" message, which reveals the router.
+- Each router reduces the TTL by 1. When it reaches 0, the router drops the packet and replies, which is how traceroute finds each hop.
+- Windows `tracert` uses ICMP echo requests, while Linux and Mac `traceroute` uses UDP by default.
+- A line of `* * *` means no reply was received for that hop, often because a firewall is blocking it, so it does not always mean something is broken.
+
+## Why it matters for a SOC analyst
+Traceroute shows the route traffic takes, so I can see where a connection slows down or stops. It also helps me understand which networks a suspicious connection passes through.
+
